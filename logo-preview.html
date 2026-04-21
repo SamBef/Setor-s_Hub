@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setor's Hub — Logo Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700;9..40,900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:  #0B3D5E;
+      --teal:  #2ABFA3;
+      --red:   #C0352A;
+      --abyss: #05253D;
+      --foam:  #E0F4EE;
+      --sand:  #F5F0E8;
+      --mist:  #8BA8B8;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: #EDEBE5;
+    }
+
+    /* ─── Layout ─────────────────────────────────────────────────────────── */
+    .page-title {
+      text-align: center;
+      padding: 2.5rem 2rem 1.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mist);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      max-width: 960px;
+      margin: 0 auto 2px;
+    }
+
+    .cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      padding: 3.5rem 2.5rem;
+      min-height: 260px;
+    }
+
+    .cell-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.4;
+      margin-top: 0.5rem;
+    }
+
+    /* Backgrounds */
+    .bg-sand   { background: var(--sand); }
+    .bg-foam   { background: var(--foam); }
+    .bg-navy   { background: var(--navy); }
+    .bg-abyss  { background: var(--abyss); }
+    .bg-white  { background: #ffffff; }
+
+    /* ─── Logo core styles ───────────────────────────────────────────────── */
+    .logo { display: inline-flex; flex-direction: column; align-items: flex-start; }
+    .logo-inline { display: inline-flex; align-items: baseline; }
+
+    .setors {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 800;
+      color: var(--red);
+      -webkit-text-stroke: 1.5px var(--teal);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      display: block;
+    }
+
+    .teal-line {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: var(--teal);
+      border-radius: 1px;
+    }
+
+    .hub {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1;
+      display: block;
+    }
+
+    /* ─── Sizes ──────────────────────────────────────────────────────────── */
+
+    /* Small */
+    .logo-sm .setors          { font-size: 1.375rem; -webkit-text-stroke: 1px var(--teal); }
+    .logo-sm .teal-line       { margin: 3px 0; height: 1.5px; }
+    .logo-sm .hub             { font-size: 0.6rem; letter-spacing: 0.4em; padding-right: 0.4em; }
+
+    /* Medium */
+    .logo-md .setors          { font-size: 2rem; -webkit-text-stroke: 1.5px var(--teal); }
+    .logo-md .teal-line       { margin: 5px 0; height: 2px; }
+    .logo-md .hub             { font-size: 0.8rem; letter-spacing: 0.45em; padding-right: 0.45em; }
+
+    /* Large */
+    .logo-lg .setors          { font-size: 3.25rem; -webkit-text-stroke: 2px var(--teal); }
+    .logo-lg .teal-line       { margin: 7px 0; height: 2px; }
+    .logo-lg .hub             { font-size: 1.1rem; letter-spacing: 0.5em; padding-right: 0.5em; }
+
+    /* Dark variant — HUB goes white */
+    .logo-dark .hub           { color: #ffffff; }
+    .logo-default .hub        { color: #1A1A1A; }
+
+    /* ─── Inline (navbar) ────────────────────────────────────────────────── */
+    .logo-inline .setors      { display: inline; }
+    .logo-inline .hub         { display: inline; }
+    .logo-inline.logo-sm      { gap: 6px; }
+    .logo-inline.logo-md      { gap: 8px; }
+    .logo-inline.logo-lg      { gap: 12px; }
+
+    /* ─── Navbar mock ────────────────────────────────────────────────────── */
+    .navbar-mock {
+      max-width: 960px;
+      margin: 0 auto 2px;
+      background: var(--sand);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(11,61,94,0.08);
+    }
+
+    .navbar-mock-dark {
+      background: var(--abyss);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links a { text-decoration: none; opacity: 0.7; }
+    .nav-links-light a { color: var(--abyss); }
+    .nav-links-dark  a { color: #ffffff; }
+
+    .nav-cart {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .nav-cart-light {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .nav-cart-dark {
+      background: var(--teal);
+      color: var(--abyss);
+    }
+
+    /* ─── Divider label ──────────────────────────────────────────────────── */
+    .section-label {
+      text-align: center;
+      padding: 2.5rem 2rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mist);
+    }
+  </style>
+</head>
+<body>
+
+  <p class="page-title">Setor's Hub · Logo System</p>
+
+  <!-- ─── Row 1: Full mark, light backgrounds ─────────────────────────── -->
+  <div class="grid">
+
+    <div class="cell bg-sand">
+      <div class="logo logo-lg logo-default" aria-label="Setor's Hub">
+        <span class="setors">Setor's</span>
+        <span class="teal-line" aria-hidden="true"></span>
+        <span class="hub">Hub</span>
+      </div>
+      <span class="cell-label" style="color: var(--abyss);">Large · Sand</span>
+    </div>
+
+    <div class="cell bg-white">
+      <div class="logo logo-lg logo-default" aria-label="Setor's Hub">
+        <span class="setors">Setor's</span>
+        <span class="teal-line" aria-hidden="true"></span>
+        <span class="hub">Hub</span>
+      </div>
+      <span class="cell-label" style="color: var(--abyss);">Large · White</span>
+    </div>
+
+  </div>
+
+  <!-- ─── Row 2: Full mark, dark backgrounds ──────────────────────────── -->
+  <div class="grid">
+
+    <div class="cell bg-navy">
+      <div class="logo logo-lg logo-dark" aria-label="Setor's Hub">
+        <span class="setors">Setor's</span>
+        <span class="teal-line" aria-hidden="true"></span>
+        <span class="hub">Hub</span>
+      </div>
+      <span class="cell-label" style="color: rgba(255,255,255,0.3);">Large · Navy</span>
+    </div>
+
+    <div class="cell bg-abyss">
+      <div class="logo logo-lg logo-dark" aria-label="Setor's Hub">
+        <span class="setors">Setor's</span>
+        <span class="teal-line" aria-hidden="true"></span>
+        <span class="hub">Hub</span>
+      </div>
+      <span class="cell-label" style="color: rgba(255,255,255,0.3);">Large · Abyss</span>
+    </div>
+
+  </div>
+
+  <!-- ─── Row 3: All three sizes on sand ──────────────────────────────── -->
+  <div class="grid" style="grid-template-columns: 1fr 1fr 1fr;">
+
+    <div class="cell bg-sand">
+      <div class="logo logo-sm logo-default" aria-label="Setor's Hub">
+        <span class="setors">Setor's</span>
+        <span class="teal-line" aria-hidden="true"></span>
+        <span class="hub">Hub</span>
+      </div>
+      <span class="cell-label" style="color: var(--abyss);">Small</span>
+    </div>
+
+    <div class="cell bg-sand">
+      <div class="logo logo-md logo-default" aria-label="Setor's Hub">
+        <span class="setors">Setor's</span>
+        <span class="teal-line" aria-hidden="true"></span>
+        <span class="hub">Hub</span>
+      </div>
+      <span class="cell-label" style="color: var(--abyss);">Medium</span>
+    </div>
+
+    <div class="cell bg-sand">
+      <div class="logo logo-lg logo-default" aria-label="Setor's Hub">
+        <span class="setors">Setor's</span>
+        <span class="teal-line" aria-hidden="true"></span>
+        <span class="hub">Hub</span>
+      </div>
+      <span class="cell-label" style="color: var(--abyss);">Large</span>
+    </div>
+
+  </div>
+
+  <!-- ─── Navbar mocks ─────────────────────────────────────────────────── -->
+  <p class="section-label">Navbar — Inline Compact</p>
+
+  <div class="navbar-mock">
+    <div class="logo-inline logo-md logo-default" style="display:inline-flex; align-items:baseline; gap:8px;" aria-label="Setor's Hub">
+      <span class="setors" style="font-family:'Playfair Display',Georgia,serif; font-weight:800; font-size:1.75rem; color:var(--red); -webkit-text-stroke:1.5px var(--teal); line-height:1; letter-spacing:-0.01em;">Setor's</span>
+      <span style="font-family:'DM Sans',system-ui,sans-serif; font-weight:900; font-size:0.75rem; color:#1A1A1A; letter-spacing:0.45em; text-transform:uppercase; padding-right:0.45em; line-height:1;">Hub</span>
+    </div>
+    <nav class="nav-links nav-links-light">
+      <a href="#">Products</a>
+      <a href="#">Our Story</a>
+      <a href="#">Contact</a>
+    </nav>
+    <button class="nav-cart nav-cart-light">Cart (0)</button>
+  </div>
+
+  <div class="navbar-mock navbar-mock-dark">
+    <div class="logo-inline logo-md logo-dark" style="display:inline-flex; align-items:baseline; gap:8px;" aria-label="Setor's Hub">
+      <span class="setors" style="font-family:'Playfair Display',Georgia,serif; font-weight:800; font-size:1.75rem; color:var(--red); -webkit-text-stroke:1.5px var(--teal); line-height:1; letter-spacing:-0.01em;">Setor's</span>
+      <span style="font-family:'DM Sans',system-ui,sans-serif; font-weight:900; font-size:0.75rem; color:#ffffff; letter-spacing:0.45em; text-transform:uppercase; padding-right:0.45em; line-height:1;">Hub</span>
+    </div>
+    <nav class="nav-links nav-links-dark">
+      <a href="#">Products</a>
+      <a href="#">Our Story</a>
+      <a href="#">Contact</a>
+    </nav>
+    <button class="nav-cart nav-cart-dark">Cart (0)</button>
+  </div>
+
+  <!-- ─── Foam background showcase ────────────────────────────────────── -->
+  <div class="grid" style="grid-template-columns: 1fr; margin-top: 2px;">
+    <div class="cell bg-foam" style="min-height: 220px;">
+      <div class="logo logo-md logo-default" aria-label="Setor's Hub">
+        <span class="setors">Setor's</span>
+        <span class="teal-line" aria-hidden="true"></span>
+        <span class="hub">Hub</span>
+      </div>
+      <span class="cell-label" style="color: var(--abyss);">Medium · Foam · Section backgrounds</span>
+    </div>
+  </div>
+
+  <p style="text-align:center; padding: 2rem; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mist);">
+    StackLab Technology Solutions · SL-MVP-2026-SH · April 2026
+  </p>
+
+</body>
+</html>
